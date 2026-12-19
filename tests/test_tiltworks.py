@@ -2,8 +2,8 @@
 import csv
 import struct
 
-from kippwerk import config, logik, mitschnitt
-from kippwerk.sensor import Decoder
+from tiltworks import config, logik, mitschnitt
+from tiltworks.sensor import Decoder
 
 
 def test_decoder_int16_und_praefix():
@@ -84,7 +84,7 @@ def test_sternfaenger_bleibt_im_kreis():
 
 def test_messkanaele_gobalance_und_uart():
     from types import SimpleNamespace as NS
-    from kippwerk.sensor import GOBALANCE_KANAL, messkanaele
+    from tiltworks.sensor import GOBALANCE_KANAL, messkanaele
     uart = NS(uuid="6e400001-b5a3-f393-e0a9-e50e24dcca9e", characteristics=[
         NS(uuid="6e400002-b5a3-f393-e0a9-e50e24dcca9e"), NS(uuid="6e400003-b5a3-f393-e0a9-e50e24dcca9e")])
     eigen = NS(uuid="856b152a-734a-5546-bf2b-ed4898184e12", characteristics=[NS(uuid=GOBALANCE_KANAL)])
@@ -108,7 +108,7 @@ def test_aufbereitung_richtung_und_zeitglaettung():
 
 def test_config_speichern_behaelt_andere_werte(tmp_path):
     import json
-    from kippwerk import config
+    from tiltworks import config
     p = tmp_path / "k.json"
     p.write_text(json.dumps({"adresse": "AA", "aufbereitung": {"totzone": 0.05}}), encoding="utf-8")
     config.speichern("aufbereitung", {"x_umkehren": True}, str(p))
@@ -197,10 +197,10 @@ def test_stufen_aendern_werte():
 
 
 def test_update_auswerten():
-    from kippwerk import update
-    rel = {"tag_name": "v1.2.0", "assets": [{"name": "Kippwerk-Setup-1.2.0.exe",
-                                             "browser_download_url": "https://x/Kippwerk-Setup-1.2.0.exe"}]}
-    assert update.auswerten(rel, "1.0.0") == ("1.2.0", "https://x/Kippwerk-Setup-1.2.0.exe")
+    from tiltworks import update
+    rel = {"tag_name": "v1.2.0", "assets": [{"name": "Tiltworks-Setup-1.2.0.exe",
+                                             "browser_download_url": "https://x/Tiltworks-Setup-1.2.0.exe"}]}
+    assert update.auswerten(rel, "1.0.0") == ("1.2.0", "https://x/Tiltworks-Setup-1.2.0.exe")
     assert update.auswerten(rel, "1.2.0") is None
     assert update.auswerten({**rel, "prerelease": True}, "1.0.0") is None
     assert update.auswerten({"tag_name": "v2.0.0", "assets": []}, "1.0.0") is None
@@ -212,7 +212,7 @@ def test_oberflaeche_einstellungen_und_kombo(monkeypatch):
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     os.environ["SDL_AUDIODRIVER"] = "dummy"
     import pygame
-    from kippwerk import config, oberflaeche
+    from tiltworks import config, oberflaeche
     monkeypatch.setattr(config, "speichern", lambda *a, **k: None)
     app = oberflaeche.App({"vollbild": False, "aufbereitung": {}}, None)
     app.fenster = pygame.display.set_mode((640, 360))
@@ -242,7 +242,7 @@ def test_oberflaeche_einstellungen_und_kombo(monkeypatch):
 
 
 def test_training_ablauf_und_wertung():
-    from kippwerk import logik
+    from tiltworks import logik
     for haltung in logik.HALTUNGEN:
         t = logik.spiel_erzeugen(logik.Training, 1, haltung=haltung)
         assert len(t.programm) == 6 and t.dauer == 6 * (8 + 30)
@@ -268,7 +268,7 @@ def test_training_ablauf_und_wertung():
 
 
 def test_3d_spiele_logik():
-    from kippwerk import logik
+    from tiltworks import logik
     for klasse in (logik.Schluchtflug, logik.Abfahrt, logik.Tunnelflug, logik.Wolkenbahn, logik.Wellenreiten):
         s = logik.spiel_erzeugen(klasse, 2, 10)
         assert s.web and s.werte["tempo"] > logik.spiel_erzeugen(klasse, 0, 10).werte["tempo"]
@@ -287,7 +287,7 @@ def test_oberflaeche_training(monkeypatch):
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     os.environ["SDL_AUDIODRIVER"] = "dummy"
     import pygame
-    from kippwerk import config, logik, oberflaeche
+    from tiltworks import config, logik, oberflaeche
     monkeypatch.setattr(config, "speichern", lambda *a, **k: None)
     monkeypatch.setattr(oberflaeche, "speichern", lambda e: None)
     app = oberflaeche.App({"vollbild": False, "aufbereitung": {}}, None)
@@ -320,7 +320,7 @@ def test_fenster3d_bruecke():
     import json
     import urllib.error
     import urllib.request
-    from kippwerk import fenster3d
+    from tiltworks import fenster3d
     b = fenster3d.Bruecke()
     try:
         basis = f"http://127.0.0.1:{b.port}"
@@ -348,7 +348,7 @@ def test_oberflaeche_3d_spiel(monkeypatch):
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     os.environ["SDL_AUDIODRIVER"] = "dummy"
     import pygame
-    from kippwerk import config, fenster3d, logik, oberflaeche
+    from tiltworks import config, fenster3d, logik, oberflaeche
     monkeypatch.setattr(config, "speichern", lambda *a, **k: None)
     monkeypatch.setattr(oberflaeche, "speichern", lambda *a, **k: None)
     monkeypatch.setattr(fenster3d.Bruecke, "oeffnen", lambda self, **w: "browser")
@@ -382,7 +382,7 @@ def test_oberflaeche_3d_spiel(monkeypatch):
 
 
 def test_profile_speichern_und_bestwerte(tmp_path):
-    from kippwerk import profile as prof
+    from tiltworks import profile as prof
     pfad = str(tmp_path / "spieler.json")
     p = prof.Profile.laden(pfad)
     assert [s["name"] for s in p.spieler] == ["Spieler 1"] and p.aktiv == "1"
@@ -417,8 +417,8 @@ def test_oberflaeche_spieler(monkeypatch):
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     os.environ["SDL_AUDIODRIVER"] = "dummy"
     import pygame
-    from kippwerk import config, oberflaeche
-    from kippwerk import profile as prof
+    from tiltworks import config, oberflaeche
+    from tiltworks import profile as prof
     monkeypatch.setattr(config, "speichern", lambda *a, **k: None)
     app = oberflaeche.App({"vollbild": False, "aufbereitung": {}}, None)
     app.fenster = pygame.display.set_mode((960, 540))
@@ -452,7 +452,7 @@ def test_oberflaeche_spieler(monkeypatch):
     app.zeichnen()
     neu = prof.Profile.laden()
     assert neu.aktueller["name"] == "Mia" and len(neu.spieler) == 2
-    # Mit zwei Spielern fragt Kippwerk beim Start zuerst, wer spielt; Spieler 1 hat keine Bestwerte von Mia
+    # Mit zwei Spielern fragt Tiltworks beim Start zuerst, wer spielt; Spieler 1 hat keine Bestwerte von Mia
     app2 = oberflaeche.App({"vollbild": False, "aufbereitung": {}}, None)
     assert app2.zustand == "spieler"
     app2.spieler_wahl = 0
@@ -466,3 +466,24 @@ def test_oberflaeche_spieler(monkeypatch):
     app2.taste(pygame.K_DELETE)
     assert len(app2.profile.spieler) == 1
     pygame.quit()
+
+
+def test_alte_kippwerk_daten_uebernehmen(tmp_path):
+    from tiltworks import config
+    alt, neu = tmp_path / "Kippwerk", tmp_path / "Tiltworks"
+    (alt / "daten").mkdir(parents=True)
+    (alt / "kippwerk.json").write_text('{"adresse": "X"}', encoding="utf-8")
+    (alt / "daten" / "spieler.json").write_text("[]", encoding="utf-8")
+    (alt / "3d-fenster").mkdir()
+    (alt / "3d-fenster" / "Local State").write_text("{}", encoding="utf-8")
+    assert config.alte_daten_uebernehmen(str(alt), str(neu))
+    assert (neu / "tiltworks.json").read_text(encoding="utf-8") == '{"adresse": "X"}'
+    assert (neu / "daten" / "spieler.json").exists()
+    assert not (neu / "3d-fenster").exists()                    # Browser-Zwischenspeicher bleibt weg
+    assert (alt / "kippwerk.json").exists()                     # alter Ordner bleibt
+    # zweiter Start: vorhandene Tiltworks-Daten werden nicht überschrieben
+    (neu / "tiltworks.json").write_text("{}", encoding="utf-8")
+    assert not config.alte_daten_uebernehmen(str(alt), str(neu))
+    assert (neu / "tiltworks.json").read_text(encoding="utf-8") == "{}"
+    # ohne alten Ordner passiert nichts
+    assert not config.alte_daten_uebernehmen(str(tmp_path / "fehlt"), str(tmp_path / "leer"))

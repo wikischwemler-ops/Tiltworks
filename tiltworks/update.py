@@ -1,6 +1,6 @@
 """Sucht beim Start nach einer neuen Version auf GitHub (Releases) und installiert sie auf Wunsch.
 
-Ein Release braucht einen Tag wie ``v1.2.0`` und als Anhang den Installer ``Kippwerk-Setup-1.2.0.exe``.
+Ein Release braucht einen Tag wie ``v1.2.0`` und als Anhang den Installer ``Tiltworks-Setup-1.2.0.exe``.
 Ohne Internet, bei einem privaten Repository oder ohne Release passiert einfach nichts.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from . import __version__
 
 REPO = "wikischwemler-ops/Tiltworks"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
-KENNUNG = {"User-Agent": "Kippwerk-Update", "Accept": "application/vnd.github+json"}
+KENNUNG = {"User-Agent": "Tiltworks-Update", "Accept": "application/vnd.github+json"}
 
 
 def version_tupel(text: str) -> tuple[int, ...]:
@@ -63,7 +63,7 @@ def installieren(url: str) -> bool:
     if not url.startswith("https://"):
         return False
     try:
-        ziel = os.path.join(tempfile.gettempdir(), os.path.basename(url.split("?")[0]) or "Kippwerk-Setup.exe")
+        ziel = os.path.join(tempfile.gettempdir(), os.path.basename(url.split("?")[0]) or "Tiltworks-Setup.exe")
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": KENNUNG["User-Agent"]}),
                                     timeout=60) as antwort, open(ziel, "wb") as fh:
             while block := antwort.read(1 << 16):

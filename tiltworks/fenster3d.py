@@ -1,7 +1,7 @@
 """Brücke zu den 3D-Spielen.
 
 Die 3D-Spiele (three.js, Ordner web3d) laufen in einem Browserfenster im App-Modus ohne Adressleiste.
-Kippwerk behält die Verbindung zum Board, die Töne und die Wertung:
+Tiltworks behält die Verbindung zum Board, die Töne und die Wertung:
 
 * Ein kleiner Webserver nur auf 127.0.0.1 liefert die Seite aus.
 * ``GET /zustand`` sendet etwa 60-mal pro Sekunde Neigung, Countdown, Pause und Restzeit (Server-Sent Events).
@@ -25,7 +25,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 
 from . import config
 
-ORDNER = os.path.join(config.PROGRAMM, "kippwerk", "web3d")
+ORDNER = os.path.join(config.PROGRAMM, "tiltworks", "web3d")
 if not os.path.isdir(ORDNER):                     # beim Start aus dem Quellcode
     ORDNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3d")
 

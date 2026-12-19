@@ -1,6 +1,6 @@
-"""Erzeugt Kippwerks eigene Musik und Töne (synthetisch, keine fremden Aufnahmen).
+"""Erzeugt Tiltworks' eigene Musik und Töne (synthetisch, keine fremden Aufnahmen).
 
-    py tools/klaenge_erzeugen.py      (braucht numpy)  ->  kippwerk/klaenge/*.wav
+    py tools/klaenge_erzeugen.py      (braucht numpy)  ->  tiltworks/klaenge/*.wav
 
 Musik:
   menue.wav        ruhiger Klangteppich für Menü und Ergebnis (Am7 – Fmaj7 – Cmaj7 – G6, 72 bpm)
@@ -18,7 +18,7 @@ import wave
 import numpy as np
 
 RATE = 32000
-ZIEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kippwerk", "klaenge")
+ZIEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tiltworks", "klaenge")
 RNG = np.random.default_rng(7)
 
 

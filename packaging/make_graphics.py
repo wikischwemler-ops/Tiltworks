@@ -1,7 +1,7 @@
-"""Erzeugt Programmsymbol und Installer-Grafiken für Kippwerk.
+"""Erzeugt Programmsymbol und Installer-Grafiken für Tiltworks.
 
 Aufruf (im Repo-Ordner):  py packaging/make_graphics.py      (braucht Pillow)
-Ergebnis: packaging/kippwerk.ico + kippwerk.png, packaging/wizard-*.bmp
+Ergebnis: packaging/tiltworks.ico + tiltworks.png, packaging/wizard-*.bmp
 """
 from pathlib import Path
 
@@ -85,8 +85,8 @@ def assistent_gross(m):
     ic = symbol(112 * m)
     img.paste(ic, ((w - ic.width) // 2, 40 * m), ic)
     f = schrift(22 * m)
-    tw = d.textlength("Kippwerk", font=f)
-    d.text(((w - tw) / 2, 166 * m), "Kippwerk", font=f, fill=TEXT)
+    tw = d.textlength("Tiltworks", font=f)
+    d.text(((w - tw) / 2, 166 * m), "Tiltworks", font=f, fill=TEXT)
     f2 = schrift(11 * m, fett=False)
     for i, zeile in enumerate(("Balance-Training", "mit dem Board")):
         tw = d.textlength(zeile, font=f2)
@@ -104,8 +104,8 @@ def assistent_klein(m):
 
 def main():
     gross = symbol(256)
-    gross.save(HIER / "kippwerk.png")
-    gross.save(HIER / "kippwerk.ico", sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64),
+    gross.save(HIER / "tiltworks.png")
+    gross.save(HIER / "tiltworks.ico", sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64),
                                              (128, 128), (256, 256)])
     for m, tag in ((1, "100"), (2, "200")):
         assistent_gross(m).save(HIER / f"wizard-large-{tag}.bmp")

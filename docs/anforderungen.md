@@ -1,10 +1,10 @@
 # Anforderungen: Spielerlebnis wie bei der Hersteller-App
 
 Clean Room: Grundlage sind nur die öffentlichen Bildschirmfotos der Hersteller-App im Play Store (angesehen am
-2026-12-19). Nichts davon wird übernommen: keine Namen, Figuren, Grafiken, Texte, Level oder Farben. Kippwerk baut
+2026-12-19). Nichts davon wird übernommen: keine Namen, Figuren, Grafiken, Texte, Level oder Farben. Tiltworks baut
 die beobachteten **Spielarten** mit eigener Umsetzung nach.
 
-| Nr. | Beobachtet (Spielart) | Umsetzung in Kippwerk | Status |
+| Nr. | Beobachtet (Spielart) | Umsetzung in Tiltworks | Status |
 |---|---|---|---|
 | F-SP-01 | Spielauswahl als Kartenreihe mit Vorschaubild | Kartenraster mit animierten Symbolen (vorhanden) | erfüllt |
 | F-SP-02 | Abfahrt in Perspektive: lenken durch Kippen, Tore passieren, Hindernisse, Zeit, Bestwert | **Abfahrt**: Hang bei Abendlicht, Tore, Bäume und Felsen, Tempo durch Vorlehnen | jetzt |
@@ -20,5 +20,5 @@ die beobachteten **Spielarten** mit eigener Umsetzung nach.
 Offene Fragen
 - Wie die Hersteller-App den %-Wert genau berechnet, ist nicht sichtbar (Bedeutung: gering). Annahme: Anteil der Zeit im
   Zielkreis.
-- Ob die Übungen auf dem Board stehend, kniend oder im Stütz gemacht werden, zeigen die Bilder nur teilweise. Kippwerk
+- Ob die Übungen auf dem Board stehend, kniend oder im Stütz gemacht werden, zeigen die Bilder nur teilweise. Tiltworks
   schreibt die Haltung in jede Anleitung.

@@ -1,11 +1,11 @@
-"""Kippwerk starten.
+"""Tiltworks starten.
 
-    python -m kippwerk                      Spiele mit Board (findet ein GoBalance-Board von selbst)
-    python -m kippwerk --maus               Spiele nur mit Maus/Pfeiltasten
-    python -m kippwerk --fenster            im Fenster statt Vollbild
-    python -m kippwerk --suchen             Bluetooth-Geräte in Reichweite anzeigen
-    python -m kippwerk --mitschnitt ADR     Sensorpakete roh mitschreiben (--sekunden, --start-hex)
-    python -m kippwerk --analyse DATEI      Mitschnitt auswerten
+    python -m tiltworks                      Spiele mit Board (findet ein GoBalance-Board von selbst)
+    python -m tiltworks --maus               Spiele nur mit Maus/Pfeiltasten
+    python -m tiltworks --fenster            im Fenster statt Vollbild
+    python -m tiltworks --suchen             Bluetooth-Geräte in Reichweite anzeigen
+    python -m tiltworks --mitschnitt ADR     Sensorpakete roh mitschreiben (--sekunden, --start-hex)
+    python -m tiltworks --analyse DATEI      Mitschnitt auswerten
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from . import config
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="kippwerk", description="Balance-Training mit Bluetooth-Neigungssensor")
+    p = argparse.ArgumentParser(prog="tiltworks", description="Balance-Training mit Bluetooth-Neigungssensor")
     p.add_argument("--maus", action="store_true", help="ohne Sensor, mit Maus/Pfeiltasten")
     p.add_argument("--fenster", action="store_true", help="im Fenster statt Vollbild")
     p.add_argument("--suchen", action="store_true", help="Bluetooth-Geräte suchen")
@@ -67,7 +67,7 @@ def selbsttest() -> None:
     import platform
     import time
     from . import __version__, sensor
-    zeilen = [f"Kippwerk {__version__} – Selbsttest {time.strftime('%Y-%m-%d %H:%M:%S')}",
+    zeilen = [f"Tiltworks {__version__} – Selbsttest {time.strftime('%Y-%m-%d %H:%M:%S')}",
               f"Windows {platform.version()}, Python {platform.python_version()}"]
     try:
         funde = asyncio.run(sensor.suchen(10.0))

@@ -1,17 +1,19 @@
-# Kippwerk
+# Tiltworks
 
-Balance-Training am Windows-PC mit dem **GoBalance-Board**: zwölf Spiele (fünf davon in 3D) in drei Stufen, geführtes Training und eigene Profile für mehrere Spieler, im Vollbild am Monitor oder per HDMI am Fernseher. Kippwerk findet das eingeschaltete Board von selbst und verbindet sich über Bluetooth LE – ohne Kopplung in Windows, ohne Einrichtung. Ohne Board lässt sich alles mit Maus oder Pfeiltasten spielen.
+Balance-Training am Windows-PC mit dem **GoBalance-Board**: zwölf Spiele (fünf davon in 3D) in drei Stufen, geführtes Training und eigene Profile für mehrere Spieler, im Vollbild am Monitor oder per HDMI am Fernseher. Tiltworks findet das eingeschaltete Board von selbst und verbindet sich über Bluetooth LE – ohne Kopplung in Windows, ohne Einrichtung. Ohne Board lässt sich alles mit Maus oder Pfeiltasten spielen.
 
 ![Menü](docs/images/menue.png)
 
 ## Installation
-1. `Kippwerk-Setup-<Version>.exe` aus den [Releases](https://github.com/wikischwemler-ops/Tiltworks/releases) laden und starten – keine Administratorrechte nötig, Python wird nicht gebraucht.
+1. `Tiltworks-Setup-<Version>.exe` aus den [Releases](https://github.com/wikischwemler-ops/Tiltworks/releases) laden und starten – keine Administratorrechte nötig, Python wird nicht gebraucht.
 2. Board einschalten und **Bluetooth am Handy ausschalten** (das Board hält nur eine Verbindung gleichzeitig).
-3. Kippwerk starten – oben rechts zeigt die Anzeige „suche Board …“ und dann grün „Board verbunden“.
+3. Tiltworks starten – oben rechts zeigt die Anzeige „suche Board …“ und dann grün „Board verbunden“.
 
-Der Installer bietet Ordnerwahl, Startmenü-Ordner, Desktop-Symbol und Autostart. Im Startmenü gibt es zusätzlich „Kippwerk (im Fenster)“ und „Kippwerk (ohne Board, mit Maus)“. Einstellungen und Ergebnisse liegen in `%APPDATA%\Kippwerk` und bleiben bei Updates erhalten.
+Der Installer bietet Ordnerwahl, Startmenü-Ordner, Desktop-Symbol und Autostart. Im Startmenü gibt es zusätzlich „Tiltworks (im Fenster)“ und „Tiltworks (ohne Board, mit Maus)“. Einstellungen und Ergebnisse liegen in `%APPDATA%\Tiltworks` und bleiben bei Updates erhalten.
 
-**Updates:** Beim Start fragt Kippwerk bei GitHub nach einem neueren Release. Gibt es eins, steht im Menü „Neue Version … verfügbar“; `U` lädt den Installer und startet ihn. (Funktioniert, sobald das Repository öffentlich ist und Releases mit dem Installer als Anhang hat.)
+**Früher Kippwerk:** Bis Version 1.5 hieß das Programm Kippwerk. Das Setup von Tiltworks ersetzt eine vorhandene Kippwerk-Installation; beim ersten Start übernimmt Tiltworks Spieler, Ergebnisse und Einstellungen aus `%APPDATA%\Kippwerk` (kopiert, der alte Ordner bleibt unverändert).
+
+**Updates:** Beim Start fragt Tiltworks bei GitHub nach einem neueren Release. Gibt es eins, steht im Menü „Neue Version … verfügbar“; `U` lädt den Installer und startet ihn. (Funktioniert, sobald das Repository öffentlich ist und Releases mit dem Installer als Anhang hat.)
 
 ## Spiele
 | Spiel | Ziel |
@@ -30,7 +32,7 @@ Der Installer bietet Ordnerwahl, Startmenü-Ordner, Desktop-Symbol und Autostart
 | **Wellenreiten** (3D) | Auf dem Brett über das Meer bei Sonnenuntergang: Bojen ausweichen, Sterne über den Wellen einsammeln. |
 
 ### 3D-Spiele
-Die 3D-Spiele laufen in einem eigenen Vollbildfenster mit Licht, Schatten und Leuchteffekten (three.js). Kippwerk öffnet dafür Microsoft Edge oder Google Chrome im App-Modus, ohne Adressleiste; ist keiner davon installiert, öffnet sich der Standardbrowser. Die Verbindung zum Board, Musik, Töne, Zeit und Wertung bleiben in Kippwerk: Das 3D-Fenster bekommt die Neigung über eine Verbindung nur auf diesem PC (127.0.0.1, mit Zufallskennwort) und meldet Punkte und Treffer zurück. Im 3D-Fenster gelten Leertaste (Pause), Esc (Pause, zweimal: beenden) und C (Nullpunkt). Am Ende schließt es sich und Kippwerk zeigt das Ergebnis.
+Die 3D-Spiele laufen in einem eigenen Vollbildfenster mit Licht, Schatten und Leuchteffekten (three.js). Tiltworks öffnet dafür Microsoft Edge oder Google Chrome im App-Modus, ohne Adressleiste; ist keiner davon installiert, öffnet sich der Standardbrowser. Die Verbindung zum Board, Musik, Töne, Zeit und Wertung bleiben in Tiltworks: Das 3D-Fenster bekommt die Neigung über eine Verbindung nur auf diesem PC (127.0.0.1, mit Zufallskennwort) und meldet Punkte und Treffer zurück. Im 3D-Fenster gelten Leertaste (Pause), Esc (Pause, zweimal: beenden) und C (Nullpunkt). Am Ende schließt es sich und Tiltworks zeigt das Ergebnis.
 
 | Schluchtflug | Abfahrt | Tunnelflug |
 |---|---|---|
@@ -49,7 +51,7 @@ Jedes Spiel gibt es in den Stufen **Leicht**, **Mittel** und **Schwer** (größe
 | ![Ruhepunkt](docs/images/ruhepunkt.png) | ![Ergebnis](docs/images/ergebnis.png) | ![Einstellungen](docs/images/einstellungen.png) |
 
 ## Spieler
-Mehrere Leute können Kippwerk nutzen: Jeder Spieler hat einen Namen, ein Symbol und eine Farbe und bekommt eigene Bestwerte und Runden. Die Pille oben links zeigt, wer gerade spielt; ein Klick darauf oder `S` öffnet „Wer spielt?“. Sind mehrere Spieler angelegt, fragt Kippwerk beim Start zuerst, wer spielt. Ergebnisse aus der Zeit vor den Profilen gehören dem ersten Spieler.
+Mehrere Leute können Tiltworks nutzen: Jeder Spieler hat einen Namen, ein Symbol und eine Farbe und bekommt eigene Bestwerte und Runden. Die Pille oben links zeigt, wer gerade spielt; ein Klick darauf oder `S` öffnet „Wer spielt?“. Sind mehrere Spieler angelegt, fragt Tiltworks beim Start zuerst, wer spielt. Ergebnisse aus der Zeit vor den Profilen gehören dem ersten Spieler.
 
 | Wer spielt? | Neuer Spieler |
 |---|---|
@@ -105,38 +107,38 @@ Mit `E` oder dem Knopf unten links öffnet sich die Einstellungsseite. Dort lass
 
 ## Wenn das Board nicht verbindet
 - Board ein- und ausschalten oder kurz daraufstellen, damit es aufwacht; Handy-Bluetooth aus.
-- Den PC möglichst nah ans Board stellen – der Funk des Boards ist schwach. Abbrüche verbindet Kippwerk von selbst neu.
-- `Kippwerk.exe --selbsttest` schreibt nach `%APPDATA%\Kippwerk\selbsttest.txt`, ob Bluetooth funktioniert und das Board zu sehen ist. Verbindungsereignisse stehen in `%APPDATA%\Kippwerk\verbindung.log`.
+- Den PC möglichst nah ans Board stellen – der Funk des Boards ist schwach. Abbrüche verbindet Tiltworks von selbst neu.
+- `Tiltworks.exe --selbsttest` schreibt nach `%APPDATA%\Tiltworks\selbsttest.txt`, ob Bluetooth funktioniert und das Board zu sehen ist. Verbindungsereignisse stehen in `%APPDATA%\Tiltworks\verbindung.log`.
 
 ## Entwicklung
 ```
 py -m pip install -r requirements.txt
-py -m kippwerk                   (Vollbild, mit Board)
-py -m kippwerk --maus --fenster  (ohne Board, im Fenster)
+py -m tiltworks                   (Vollbild, mit Board)
+py -m tiltworks --maus --fenster  (ohne Board, im Fenster)
 py -m pytest -q                  (Tests)
 py tools/screenshots.py          (Screenshots für die README mit Demo-Eingaben)
 powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1   (EXE + Installer, braucht PyInstaller, Pillow, Inno Setup 6)
 ```
-Aus dem Quellcode gestartet liegen `kippwerk.json` und `daten/` im Repo-Ordner (nicht committet). Die Version steht in `kippwerk/__init__.py`; ein Release bekommt den Tag `v<Version>` und den Installer als Anhang.
+Aus dem Quellcode gestartet liegen `tiltworks.json` und `daten/` im Repo-Ordner (nicht committet). Die Version steht in `tiltworks/__init__.py`; ein Release bekommt den Tag `v<Version>` und den Installer als Anhang.
 
 ### Das GoBalance-Board
-Bluetooth-Name `GoBalance …`, eigener Messkanal `856b152b-734a-5546-bf2b-ed4898184e12` (sendet ohne Startbefehl). Etwa 10 Pakete pro Sekunde, 20 Bytes `41 … 42`, drei Beschleunigungswerte als vorzeichenbehaftete Bytes (jeder dreifach); waagerecht ist x ≈ 0, y ≈ 0, z ≈ 30. Die Vorgaben in `kippwerk.beispiel.json` passen dazu; Ausschlag und Glättung lassen sich in `kippwerk.json` (`decoder.skala`, `aufbereitung.empfindlichkeit`, `aufbereitung.zeitkonstante`) anpassen.
+Bluetooth-Name `GoBalance …`, eigener Messkanal `856b152b-734a-5546-bf2b-ed4898184e12` (sendet ohne Startbefehl). Etwa 10 Pakete pro Sekunde, 20 Bytes `41 … 42`, drei Beschleunigungswerte als vorzeichenbehaftete Bytes (jeder dreifach); waagerecht ist x ≈ 0, y ≈ 0, z ≈ 30. Die Vorgaben in `tiltworks.beispiel.json` passen dazu; Ausschlag und Glättung lassen sich in `tiltworks.json` (`decoder.skala`, `aufbereitung.empfindlichkeit`, `aufbereitung.zeitkonstante`) anpassen.
 
 ### Andere Sensoren
-Sensoren mit einem UART-Dienst (`6e400001-…`) lassen sich einrichten: `--suchen` (Adresse), `--mitschnitt <ADRESSE>` (60 s kippen), `--analyse daten/mitschnitt-….csv` (Byte-Positionen), dann `adresse`, ggf. `start_hex` und `decoder` in `kippwerk.json` eintragen.
+Sensoren mit einem UART-Dienst (`6e400001-…`) lassen sich einrichten: `--suchen` (Adresse), `--mitschnitt <ADRESSE>` (60 s kippen), `--analyse daten/mitschnitt-….csv` (Byte-Positionen), dann `adresse`, ggf. `start_hex` und `decoder` in `tiltworks.json` eintragen.
 
 ## Dateien
 | Datei | Zweck |
 |---|---|
-| `kippwerk/sensor.py` | Bluetooth LE: Board suchen und verbinden, Decoder, Hintergrund-Thread mit Wiederverbinden und Protokoll |
-| `kippwerk/logik.py` | Nullpunkt, Glättung, Statistik, die Spiele und ihre Stufen (ohne Grafik, getestet) |
-| `kippwerk/oberflaeche.py` | Oberfläche mit pygame: Menü, Spiele, Ergebnis, Animationen |
-| `kippwerk/ton.py`, `kippwerk/klaenge/` | Musik in Schichten und Töne (pygame.mixer), läuft auch ohne Audiogerät still weiter |
-| `kippwerk/fenster3d.py`, `kippwerk/web3d/` | 3D-Spiele: Webserver nur auf 127.0.0.1, Browserfenster im App-Modus, Seite mit three.js |
-| `kippwerk/profile.py` | Spielerprofile (Name, Symbol, Farbe) und Bestwerte je Spieler, gespeichert in `daten/spieler.json` |
-| `kippwerk/update.py` | Update-Prüfung über GitHub-Releases |
-| `kippwerk/mitschnitt.py` | Geräte suchen, Pakete mitschreiben, Paketformat auswerten |
-| `kippwerk.spec`, `packaging/` | EXE-Bauplan, Installer (`kippwerk.iss`), Symbol und Assistenten-Grafiken (`make_graphics.py`) |
+| `tiltworks/sensor.py` | Bluetooth LE: Board suchen und verbinden, Decoder, Hintergrund-Thread mit Wiederverbinden und Protokoll |
+| `tiltworks/logik.py` | Nullpunkt, Glättung, Statistik, die Spiele und ihre Stufen (ohne Grafik, getestet) |
+| `tiltworks/oberflaeche.py` | Oberfläche mit pygame: Menü, Spiele, Ergebnis, Animationen |
+| `tiltworks/ton.py`, `tiltworks/klaenge/` | Musik in Schichten und Töne (pygame.mixer), läuft auch ohne Audiogerät still weiter |
+| `tiltworks/fenster3d.py`, `tiltworks/web3d/` | 3D-Spiele: Webserver nur auf 127.0.0.1, Browserfenster im App-Modus, Seite mit three.js |
+| `tiltworks/profile.py` | Spielerprofile (Name, Symbol, Farbe) und Bestwerte je Spieler, gespeichert in `daten/spieler.json` |
+| `tiltworks/update.py` | Update-Prüfung über GitHub-Releases |
+| `tiltworks/mitschnitt.py` | Geräte suchen, Pakete mitschreiben, Paketformat auswerten |
+| `tiltworks.spec`, `packaging/` | EXE-Bauplan, Installer (`tiltworks.iss`), Symbol und Assistenten-Grafiken (`make_graphics.py`) |
 | `tools/` | Installer bauen, Screenshots (`screenshots.py`, 3D: `screenshot_3d.py`), Klänge erzeugen (`klaenge_erzeugen.py`, braucht numpy), Git-Hooks einrichten |
 | `tests/` | `py -m pytest -q` |
 
@@ -149,4 +151,4 @@ Neue Branches nur zweistufig als `xxx/yyy`, klein geschrieben: `xxx` = Präfix (
 ## Lizenz
 MIT – siehe [LICENSE](LICENSE).
 
-Enthält [three.js](https://threejs.org) 0.170 (MIT-Lizenz, © three.js authors), siehe `kippwerk/web3d/lib/LICENSE.txt`.
+Enthält [three.js](https://threejs.org) 0.170 (MIT-Lizenz, © three.js authors), siehe `tiltworks/web3d/lib/LICENSE.txt`.

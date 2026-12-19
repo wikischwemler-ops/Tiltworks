@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pygame  # noqa: E402
 
-from kippwerk import config, oberflaeche  # noqa: E402
-from kippwerk import profile as prof  # noqa: E402
+from tiltworks import config, oberflaeche  # noqa: E402
+from tiltworks import profile as prof  # noqa: E402
 
 ZIEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "images")
 NAMEN = ["ruhepunkt", "sternfaenger", "ausweichen", "labyrinth", "zielscheibe", "slalom", "spurfolger"]
@@ -50,7 +50,7 @@ def main() -> None:
     app.profile = prof.Profile([{"id": "1", "name": "Alex", "symbol": "blitz", "farbe": 0},       # Demo-Spieler
                                 {"id": "2", "name": "Mia", "symbol": "herz", "farbe": 2},
                                 {"id": "3", "name": "Opa Karl", "symbol": "krone", "farbe": 1}], "1",
-                               pfad=os.path.join(tempfile.gettempdir(), "kippwerk-demo-spieler.json"))
+                               pfad=os.path.join(tempfile.gettempdir(), "tiltworks-demo-spieler.json"))
     app.ergebnisse = [{"spieler": "1"}] * 23 + [{"spieler": "2"}] * 9 + [{"spieler": "3"}] * 4
     app.bestwerte = {("Sternfänger", "Mittel"): 140, ("Labyrinth", "Mittel"): 75, ("Slalom", "Mittel"): 95}
     app.wahl = 5

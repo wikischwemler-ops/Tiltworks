@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Kippwerk – 3D-Vorschau</title>
+<title>Tiltworks – 3D-Vorschau</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #05080f; color: #e8eef7; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
@@ -28,8 +28,8 @@
   #mitte { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; text-align: center; }
   #mitte b { font-size: 150px; font-weight: 700; text-shadow: 0 6px 40px rgba(0,0,0,.5); }
   #mitte small { display: block; font-size: 22px; opacity: .85; margin-top: 6px; }
-  body.kippwerk { cursor: none; }
-  body.kippwerk nav { display: none; }
+  body.tiltworks { cursor: none; }
+  body.tiltworks nav { display: none; }
   #laden { position: fixed; inset: 0; display: grid; place-items: center; font-size: 18px; opacity: .8; }
 </style>
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }</script>
@@ -64,8 +64,8 @@ let szene, composer, bloom;
 addEventListener("resize", () => { kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer && composer.setSize(innerWidth, innerHeight); });
 
-// ---------------- Verbindung zu Kippwerk ----------------
-// Mit ?k=… läuft die Seite als Spiel von Kippwerk: Neigung, Countdown, Pause und Restzeit kommen von Kippwerk,
+// ---------------- Verbindung zu Tiltworks ----------------
+// Mit ?k=… läuft die Seite als Spiel von Tiltworks: Neigung, Countdown, Pause und Restzeit kommen von Tiltworks,
 // Punkte, Treffer und Tasten gehen zurück. Ohne ?k= ist sie eine Vorschau mit Demo.
 const Q = new URLSearchParams(location.search), KENN = Q.get("k");
 const K = { x: 0, y: 0, board: false, countdown: 0, pause: false, rest: 0, ende: false };
@@ -76,10 +76,10 @@ function melden(art, extra = {}) {
     body: JSON.stringify({ art, punkte: Math.round(aktiv.punkte), serie: aktiv.serie || 0, x: neig.x, y: neig.y, ...extra }) }).catch(() => {});
 }
 if (KENN) {
-  document.body.classList.add("kippwerk");
+  document.body.classList.add("tiltworks");
   const quelle = new EventSource("/zustand?k=" + encodeURIComponent(KENN));
   quelle.onmessage = e => { Object.assign(K, JSON.parse(e.data)); kZuletzt = performance.now(); };
-  setInterval(() => { if (performance.now() - kZuletzt > 4000) window.close(); }, 1000);   // Kippwerk beendet
+  setInterval(() => { if (performance.now() - kZuletzt > 4000) window.close(); }, 1000);   // Tiltworks beendet
 }
 
 // ---------------- Eingabe wie vom Board (-1..1) ----------------
@@ -97,7 +97,7 @@ function eingabe(dt, demo) {
   let zx = 0, zy = 0;
   if (tasten.size) { zx = tasten.has("ArrowRight") - tasten.has("ArrowLeft"); zy = tasten.has("ArrowDown") - tasten.has("ArrowUp"); }
   else if (maus) [zx, zy] = maus;
-  if (KENN && K.board) [zx, zy] = [K.x, K.y];          // Board über Kippwerk (schon geglättet und ausgerichtet)
+  if (KENN && K.board) [zx, zy] = [K.x, K.y];          // Board über Tiltworks (schon geglättet und ausgerichtet)
   const auto = !KENN && zeit - letzte > 3; if (auto) [zx, zy] = demo();
   const k = 1 - Math.exp(-dt / .12); neig.x += (klemm(zx, -1, 1) - neig.x) * k; neig.y += (klemm(zy, -1, 1) - neig.y) * k;
   const p = document.querySelector("#neigung i"); p.style.left = 50 + neig.x * 40 + "%"; p.style.top = 50 + neig.y * 40 + "%";
@@ -627,7 +627,7 @@ function einzelbild(dt) {
   aktiv.schritt(laeuft ? dt : 0);
   if (KENN && laeuft && (kStand += dt) > .2) { kStand = 0; melden("stand"); }
   const mitte = document.getElementById("mitte");
-  mitte.innerHTML = !KENN ? "" : K.ende ? `<div><b style="color:${aktiv.farbe}">Geschafft!</b><small>${Math.round(aktiv.punkte)} Punkte – das Ergebnis steht in Kippwerk</small></div>`
+  mitte.innerHTML = !KENN ? "" : K.ende ? `<div><b style="color:${aktiv.farbe}">Geschafft!</b><small>${Math.round(aktiv.punkte)} Punkte – das Ergebnis steht in Tiltworks</small></div>`
     : K.pause ? `<div><b>Pause</b><small>Leertaste: weiter · Esc: beenden</small></div>`
     : K.countdown > 0 ? `<div><b style="color:${aktiv.farbe}">${Math.ceil(K.countdown)}</b><small>${aktiv.hinweis}</small></div>` : "";
   if (wackeln > 0) { wackeln = Math.max(0, wackeln - dt * 2.5); kamera.position.x += (Math.random() - .5) * wackeln * .8; kamera.position.y += (Math.random() - .5) * wackeln * .8; }
