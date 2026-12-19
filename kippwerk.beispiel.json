@@ -1,0 +1,27 @@
+{
+  "_hilfe": "Vorgaben für das GoBalance-Board. Ohne adresse sucht Kippwerk das Board über seinen Namen. Eigene Werte in kippwerk.json (Programm: %APPDATA%\\Kippwerk). Andere Sensoren: --suchen, --mitschnitt, --analyse.",
+  "adresse": null,
+  "start_hex": null,
+  "kanal": null,
+  "decoder": {
+    "_hilfe": "format: struct-Zeichen (<h = int16 little endian, <f = float). Offsets in Bytes. skala = Rohwert bei vollem Ausschlag.",
+    "format": "b",
+    "x_offset": 2,
+    "y_offset": 8,
+    "skala": 12.0,
+    "x_umkehren": false,
+    "y_umkehren": false,
+    "praefix": "41"
+  },
+  "aufbereitung": {
+    "glaettung": 0.25,
+    "totzone": 0.03,
+    "empfindlichkeit": 1.0,
+    "zeitkonstante": 0.15,
+    "x_umkehren": false,
+    "y_umkehren": false,
+    "tauschen": false
+  },
+  "spieldauer_s": 60,
+  "vollbild": true
+}
