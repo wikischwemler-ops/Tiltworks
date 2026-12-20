@@ -515,7 +515,7 @@ class Spurfolger:
 
 # ---- 3D-Spiele (laufen im 3D-Fenster, siehe fenster3d.py) -------------------------------------
 class Extern3D:
-    """Ein Spiel, das in einem 3D-Fenster läuft (siehe fenster3d.py). Kippwerk zählt die Zeit, das 3D-Fenster meldet
+    """Ein Spiel, das in einem 3D-Fenster läuft (siehe fenster3d.py). Tiltworks zählt die Zeit, das 3D-Fenster meldet
     Punkte und Ereignisse zurück. ``web`` ist der Name des Spiels auf der 3D-Seite."""
     web = ""
 

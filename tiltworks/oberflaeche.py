@@ -73,9 +73,9 @@ class App:
     def __init__(self, cfg: dict, neigung: Neigung | None):
         pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
-        pygame.display.set_caption("Kippwerk")
-        for symbol in (os.path.join(config.PROGRAMM, "kippwerk.png"),
-                       os.path.join(config.PROGRAMM, "packaging", "kippwerk.png")):
+        pygame.display.set_caption("Tiltworks")
+        for symbol in (os.path.join(config.PROGRAMM, "tiltworks.png"),
+                       os.path.join(config.PROGRAMM, "packaging", "tiltworks.png")):
             if os.path.exists(symbol):
                 pygame.display.set_icon(pygame.image.load(symbol))
                 break
@@ -713,7 +713,7 @@ class App:
         y = int(h * 0.06)
         symbol = self.zwischengespeichert("kopfsymbol", lambda: kopfsymbol(int(h * 0.05)))
         self.fenster.blit(symbol, symbol.get_rect(midleft=(rand, y)))
-        self.text("Kippwerk", 0.04, TEXT, (rand + int(h * 0.065), y), fett=True, anker="midleft")
+        self.text("Tiltworks", 0.04, TEXT, (rand + int(h * 0.065), y), fett=True, anker="midleft")
         if self.zustand in ("spieler", "spieler_name"):
             return
         knopf = self.knopf_spieler()
@@ -1368,7 +1368,7 @@ class App:
     def knopf_spieler(self) -> pygame.Rect:
         """Pille in der Kopfzeile mit Symbol und Namen des aktiven Spielers."""
         h = self.fenster.get_height()
-        titel = self.textbild("Kippwerk", 0.04, TEXT, True)
+        titel = self.textbild("Tiltworks", 0.04, TEXT, True)
         name = self.textbild(self.profile.aktueller["name"], 0.022, TEXT, True)
         hoehe = int(h * 0.05)
         rect = pygame.Rect(0, 0, hoehe + name.get_width() + int(h * 0.04), hoehe)
@@ -2317,7 +2317,7 @@ def ergebnisdatei() -> str:
 
 
 def fenster_nach_vorn() -> None:
-    """Kippwerk-Fenster nach dem 3D-Spiel wieder nach vorn holen (nur Windows)."""
+    """Tiltworks-Fenster nach dem 3D-Spiel wieder nach vorn holen (nur Windows)."""
     try:
         import ctypes
         hwnd = pygame.display.get_wm_info().get("window")

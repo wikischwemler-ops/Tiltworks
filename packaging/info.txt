@@ -1,12 +1,13 @@
-﻿Kippwerk
+﻿Tiltworks
 
 Balance-Training am PC mit dem GoBalance-Board – im Vollbild am Monitor
 oder per HDMI am Fernseher.
 
 - Findet das eingeschaltete Board von selbst und verbindet sich über
   Bluetooth LE, ohne Kopplung in Windows und ohne Einrichtung
-- Sieben Spiele: Ruhepunkt, Sternfänger, Ausweichen, Labyrinth,
-  Zielscheibe, Slalom und Spurfolger
+- Zwölf Spiele, fünf davon in 3D, und geführtes Training mit
+  vier Haltungen
+- Profile für mehrere Spieler mit Namen, Symbol und eigenen Bestwerten
 - Drei Stufen je Spiel (Leicht, Mittel, Schwer), Bestwerte je Stufe
 - Auswertung nach jedem Spiel: Ruhe, größter Ausschlag, Verteilung
   links/rechts und vorne/hinten
@@ -17,7 +18,11 @@ Vor dem Start: Board einschalten und Bluetooth am Handy ausschalten,
 denn das Board hält nur eine Verbindung gleichzeitig.
 
 Die Installation braucht keine Administratorrechte. Einstellungen und
-Ergebnisse liegen in %APPDATA%\Kippwerk und bleiben bei einem Update
+Ergebnisse liegen in %APPDATA%\Tiltworks und bleiben bei einem Update
 erhalten.
+
+Tiltworks hieß bis Version 1.5 Kippwerk. Eine vorhandene Installation
+von Kippwerk wird ersetzt; Spieler, Ergebnisse und Einstellungen
+werden beim ersten Start übernommen.
 
 Enthält three.js (MIT-Lizenz, © three.js authors) für die 3D-Spiele. Die 3D-Spiele öffnen sich in Microsoft Edge oder Google Chrome.

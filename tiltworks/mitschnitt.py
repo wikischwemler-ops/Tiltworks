@@ -1,8 +1,8 @@
 """Werkzeuge, um den Sensor zu finden und sein Paketformat zu ermitteln.
 
-    python -m kippwerk --suchen                 Geräte in Reichweite anzeigen
-    python -m kippwerk --mitschnitt ADRESSE     Pakete roh mitschreiben (daten/mitschnitt-*.csv)
-    python -m kippwerk --analyse DATEI          Mitschnitt auswerten: welche Bytes ändern sich beim Kippen?
+    python -m tiltworks --suchen                 Geräte in Reichweite anzeigen
+    python -m tiltworks --mitschnitt ADRESSE     Pakete roh mitschreiben (daten/mitschnitt-*.csv)
+    python -m tiltworks --analyse DATEI          Mitschnitt auswerten: welche Bytes ändern sich beim Kippen?
 """
 from __future__ import annotations
 
@@ -96,5 +96,5 @@ def analyse(pfad: str) -> list[tuple[int, str, float]]:
     for off, name, sd, sprung, lo, hi in kandidaten[:12]:
         print(f"{off:>8}  {name:<9} {sd:>9.1f}   {sprung:>9.2f}   {lo:.1f} .. {hi:.1f}")
     print("\nDie zwei Positionen mit großer Streuung, die beim Kippen links/rechts bzw. vor/zurück reagieren,"
-          " in kippwerk.json unter 'decoder' eintragen.")
+          " in tiltworks.json unter 'decoder' eintragen.")
     return [(k[0], k[1], k[2]) for k in kandidaten]

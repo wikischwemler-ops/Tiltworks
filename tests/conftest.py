@@ -6,6 +6,6 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def eigene_daten(tmp_path, monkeypatch):
-    from kippwerk import oberflaeche, profile
+    from tiltworks import oberflaeche, profile
     monkeypatch.setattr(profile, "datei", lambda: os.path.join(tmp_path, "spieler.json"))
     monkeypatch.setattr(oberflaeche, "ergebnisdatei", lambda: os.path.join(tmp_path, "ergebnisse.json"))

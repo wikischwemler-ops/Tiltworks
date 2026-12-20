@@ -1,10 +1,10 @@
 """Bluetooth-LE-Anbindung des Neigungssensors.
 
-Kippwerk abonniert jeden bekannten Messkanal, den das Gerät anbietet:
+Tiltworks abonniert jeden bekannten Messkanal, den das Gerät anbietet:
 - die TX-Eigenschaft eines UART-Dienstes (Nordic-UART-Schema, zwei UUID-Varianten),
 - den eigenen Messkanal des GoBalance-Boards (``856b152b-…``, 20-Byte-Pakete ``41 … 42``).
 Wie ein Paket aufgebaut ist, legt ``Decoder`` fest; die Werte dafür werden per
-``python -m kippwerk --mitschnitt`` ermittelt und in ``kippwerk.json`` eingetragen.
+``python -m tiltworks --mitschnitt`` ermittelt und in ``tiltworks.json`` eingetragen.
 """
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ async def suchen(dauer: float = 8.0):
 def messkanaele(dienste, kanal: str | None = None) -> tuple[list[str], str | None]:
     """Wählt die zu abonnierenden Eigenschaften und die Eigenschaft für den Startbefehl.
 
-    kanal: feste UUID aus kippwerk.json; sonst alle bekannten Messkanäle, die das Gerät hat.
+    kanal: feste UUID aus tiltworks.json; sonst alle bekannten Messkanäle, die das Gerät hat.
     """
     vorhanden = {ch.uuid.lower() for d in dienste for ch in d.characteristics}
     abos: list[str] = []

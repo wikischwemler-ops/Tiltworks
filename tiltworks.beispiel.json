@@ -1,5 +1,5 @@
 {
-  "_hilfe": "Vorgaben für das GoBalance-Board. Ohne adresse sucht Kippwerk das Board über seinen Namen. Eigene Werte in kippwerk.json (Programm: %APPDATA%\\Kippwerk). Andere Sensoren: --suchen, --mitschnitt, --analyse.",
+  "_hilfe": "Vorgaben für das GoBalance-Board. Ohne adresse sucht Tiltworks das Board über seinen Namen. Eigene Werte in tiltworks.json (Programm: %APPDATA%\\Tiltworks). Andere Sensoren: --suchen, --mitschnitt, --analyse.",
   "adresse": null,
   "start_hex": null,
   "kanal": null,
