@@ -1,7 +1,8 @@
 """Vollbild-Oberfläche mit pygame: Menü mit Spielkarten und Stufenwahl, sieben Spiele, Ergebnisseite.
 
 Tasten: 1–0 / ← → Spiel wählen · ↑ ↓ Stufe · Enter starten · S Spieler · E Einstellungen · C Nullpunkt · M Maus/Board
-        X/Y Richtung umdrehen · T Achsen tauschen · N Musik · L Töne · U Update · F11 Vollbild · Esc zurück/beenden.
+        X/Y Richtung umdrehen · T Achsen tauschen · N Musik · L Töne · U Update · F11 Vollbild · Esc Pause/zurück ·
+        Strg+Esc oder Strg+Q beenden.
 Ohne Board steuern Maus oder Pfeiltasten. Gezeichnet wird mit 60 Bildern pro Sekunde; Schriften, Hintergründe
 und Leuchteffekte werden einmal erzeugt und danach nur noch kopiert.
 """
@@ -333,10 +334,9 @@ class App:
         for e in b.abholen():
             art = e.get("art")
             if art == "esc":
-                if self.pausiert:
-                    self.taste(pygame.K_ESCAPE)
+                self.taste(pygame.K_ESCAPE)        # erst Pause, dann zurück ins Menü
+                if self.zustand != "spiel":
                     return True
-                self.pausiert = True
             elif art == "pause":
                 self.pausiert = not self.pausiert
             elif art == "nullpunkt":
@@ -350,7 +350,7 @@ class App:
                 self.wackeln = 1.0
         wartet = not b.verbunden and self.bruecke_art == "app" and self.zeit - self.bruecke_seit < 12
         if self.bruecke_art == "app" and not b.fenster_offen and self.zeit - self.bruecke_seit > 3:
-            self.taste(pygame.K_ESCAPE)                # Fenster wurde geschlossen
+            self.zurueck()                             # Fenster wurde geschlossen
             return True
         b.setzen(x=round(self.wert[0], 4), y=round(self.wert[1], 4), board=self.board_verbunden(),
                  countdown=round(max(0.0, self.countdown), 2) if not wartet else 3.0, pause=self.pausiert,
@@ -364,7 +364,19 @@ class App:
     def ton_speichern(self) -> None:
         config.speichern("ton", {"musik": self.ton.musik_an, "effekte": self.ton.effekte_an})
 
-    def taste(self, k: int) -> bool:
+    def zurueck(self) -> None:
+        """Aus Spiel, Ergebnis oder Unterseite eine Ebene zurück."""
+        training = isinstance(self.spiel, logik.Training) and self.zustand in ("spiel", "ergebnis")
+        self.fenster3d_schliessen()
+        self.zustand = "training_wahl" if training else "menue"
+        self.pausiert = False
+        self.blende = 1.0
+
+    def taste(self, k: int, mod: int = 0) -> bool:
+        """Taste verarbeiten. False = Programm beenden (nur mit Strg, Esc allein beendet nie)."""
+        # AltGr meldet sich unter Windows als Strg+Alt (AltGr+Q = @), deshalb Alt ausschließen
+        if k in (pygame.K_ESCAPE, pygame.K_q) and mod & pygame.KMOD_CTRL and not mod & (pygame.KMOD_ALT | pygame.KMOD_MODE):
+            return False
         if self.zustand in ("spieler", "spieler_name") and k != pygame.K_F11:
             self.spieler_taste(k)
             return True
@@ -396,12 +408,11 @@ class App:
             return True
         if k == pygame.K_ESCAPE:
             if self.zustand == "menue":
-                return False
-            training = isinstance(self.spiel, logik.Training) and self.zustand in ("spiel", "ergebnis")
-            self.fenster3d_schliessen()
-            self.zustand = "training_wahl" if training else "menue"
-            self.pausiert = False
-            self.blende = 1.0
+                self.melden("Beenden mit Strg+Esc oder Strg+Q", 3)
+            elif self.zustand == "spiel" and not self.pausiert:
+                self.pausiert = True
+            else:
+                self.zurueck()
         elif k == pygame.K_F11:
             self.vollbild = not self.vollbild
             self.fenster = self._fenster()
@@ -515,6 +526,7 @@ class App:
 
     def lauf(self) -> None:
         aktiv = True
+        fokus_bis = 0.0
         while aktiv:
             dt = min(0.05, self.uhr.tick(60) / 1000)
             for e in pygame.event.get():
@@ -523,7 +535,7 @@ class App:
                 elif e.type == pygame.USEREVENT + 1:
                     fenster_nach_vorn()
                 elif e.type == pygame.KEYDOWN:
-                    aktiv = self.taste(e.key) and aktiv
+                    aktiv = self.taste(e.key, e.mod) and aktiv
                 elif e.type == pygame.TEXTINPUT and self.zustand == "spieler_name":
                     self.spieler_text(e.text)
                 elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -536,6 +548,12 @@ class App:
                     for i, rect in enumerate(self.kartenflaechen()):
                         if rect.collidepoint(e.pos):
                             self.wahl = i
+            # Windows behält Strg+Esc für das Startmenü und nimmt dem Fenster dabei den Fokus: kurz nachwirken lassen
+            jetzt = time.monotonic()
+            if pygame.key.get_focused():
+                fokus_bis = jetzt + 0.3
+            if jetzt < fokus_bis and strg_esc_gedrueckt():
+                aktiv = False
             self.schritt(dt)
             self.zeichnen()
             pygame.display.flip()
@@ -674,7 +692,7 @@ class App:
             schleier.fill((5, 8, 15, 170))
             self.fenster.blit(schleier, (0, 0))
             self.text("Pause", 0.09, TEXT, (b // 2, int(h * 0.45)), fett=True)
-            self.text("Leertaste: weiter  ·  Esc: beenden", 0.026, GEDAEMPFT, (b // 2, int(h * 0.55)))
+            self.text("Leertaste: weiter  ·  Esc: Spiel verlassen", 0.026, GEDAEMPFT, (b // 2, int(h * 0.55)))
         self.zeichne_funken()
         if self.zustand == "spiel":
             self.zeichne_popups()
@@ -768,7 +786,7 @@ class App:
             self.fenster.blit(bild, bild.get_rect(center=rect.center))
         if self.zustand == "menue":
             teile = ["← → Spiel", "↑ ↓ Stufe", "Enter starten", "S Spieler", "P Training", "E Einstellungen", "N Musik",
-                     "L Töne", "M Maus/Board", "F11 Vollbild", "Esc beenden"]
+                     "L Töne", "M Maus/Board", "F11 Vollbild", "Strg+Esc beenden"]
         elif self.zustand == "spieler":
             teile = ["← → Spieler", "Enter spielen", "B bearbeiten", "Entf löschen", "Esc zurück"]
         elif self.zustand == "spieler_name":
@@ -780,9 +798,9 @@ class App:
         elif self.zustand == "training_wahl":
             teile = ["← → Haltung", "↑ ↓ Stufe", "Enter Training starten", "Esc zurück"]
         elif self.zustand == "spiel" and isinstance(self.spiel, logik.Training):
-            teile = ["C Nullpunkt", "Leertaste Pause", "Esc beenden"]
+            teile = ["C Nullpunkt", "Leertaste / Esc Pause"]
         elif self.zustand == "spiel":
-            teile = ["C Nullpunkt", "Leertaste Pause", "Esc abbrechen"]
+            teile = ["C Nullpunkt", "Leertaste / Esc Pause"]
         else:
             teile = ["Enter nochmal", "Esc Menü"]
         x = int(h * 0.04) if self.zustand == "spiel" else b // 2
@@ -1490,8 +1508,7 @@ class App:
         n = self.spieler_anzahl_karten()
         neu = self.spieler_wahl >= len(self.profile.spieler)
         if k == pygame.K_ESCAPE:
-            self.zustand = "menue"
-            self.blende = 1.0
+            self.zurueck()
         elif k in (pygame.K_LEFT, pygame.K_RIGHT):
             self.spieler_wahl = (self.spieler_wahl + (1 if k == pygame.K_RIGHT else -1)) % n
             self.ton.spielen("klick", 0.6)
@@ -2314,6 +2331,16 @@ def spurpunkt(s, versatz: float) -> tuple[float, float]:
 
 def ergebnisdatei() -> str:
     return os.path.join(WURZEL, "daten", "ergebnisse.json")
+
+
+def strg_esc_gedrueckt() -> bool:
+    """Fragt Strg+Esc direkt bei Windows ab (ohne Umschalt: Task-Manager, ohne Alt)."""
+    try:
+        import ctypes
+        unten = lambda vk: bool(ctypes.windll.user32.GetAsyncKeyState(vk) & 0x8000)  # noqa: E731
+        return unten(0x1B) and unten(0x11) and not unten(0x10) and not unten(0x12)
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def fenster_nach_vorn() -> None:

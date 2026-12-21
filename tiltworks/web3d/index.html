@@ -628,7 +628,7 @@ function einzelbild(dt) {
   if (KENN && laeuft && (kStand += dt) > .2) { kStand = 0; melden("stand"); }
   const mitte = document.getElementById("mitte");
   mitte.innerHTML = !KENN ? "" : K.ende ? `<div><b style="color:${aktiv.farbe}">Geschafft!</b><small>${Math.round(aktiv.punkte)} Punkte – das Ergebnis steht in Tiltworks</small></div>`
-    : K.pause ? `<div><b>Pause</b><small>Leertaste: weiter · Esc: beenden</small></div>`
+    : K.pause ? `<div><b>Pause</b><small>Leertaste: weiter · Esc: Spiel verlassen</small></div>`
     : K.countdown > 0 ? `<div><b style="color:${aktiv.farbe}">${Math.ceil(K.countdown)}</b><small>${aktiv.hinweis}</small></div>` : "";
   if (wackeln > 0) { wackeln = Math.max(0, wackeln - dt * 2.5); kamera.position.x += (Math.random() - .5) * wackeln * .8; kamera.position.y += (Math.random() - .5) * wackeln * .8; }
   composer.render();
