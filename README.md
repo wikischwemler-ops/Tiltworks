@@ -32,7 +32,7 @@ Der Installer bietet Ordnerwahl, Startmenü-Ordner, Desktop-Symbol und Autostart
 | **Wellenreiten** (3D) | Auf dem Brett über das Meer bei Sonnenuntergang: Bojen ausweichen, Sterne über den Wellen einsammeln. |
 
 ### 3D-Spiele
-Die 3D-Spiele laufen in einem eigenen Vollbildfenster mit Licht, Schatten und Leuchteffekten (three.js). Tiltworks öffnet dafür Microsoft Edge oder Google Chrome im App-Modus, ohne Adressleiste; ist keiner davon installiert, öffnet sich der Standardbrowser. Die Verbindung zum Board, Musik, Töne, Zeit und Wertung bleiben in Tiltworks: Das 3D-Fenster bekommt die Neigung über eine Verbindung nur auf diesem PC (127.0.0.1, mit Zufallskennwort) und meldet Punkte und Treffer zurück. Im 3D-Fenster gelten Leertaste (Pause), Esc (Pause, zweimal: beenden) und C (Nullpunkt). Am Ende schließt es sich und Tiltworks zeigt das Ergebnis.
+Die 3D-Spiele laufen in einem eigenen Vollbildfenster mit Licht, Schatten und Leuchteffekten (three.js). Tiltworks öffnet dafür Microsoft Edge oder Google Chrome im App-Modus, ohne Adressleiste; ist keiner davon installiert, öffnet sich der Standardbrowser. Die Verbindung zum Board, Musik, Töne, Zeit und Wertung bleiben in Tiltworks: Das 3D-Fenster bekommt die Neigung über eine Verbindung nur auf diesem PC (127.0.0.1, mit Zufallskennwort) und meldet Punkte und Treffer zurück. Im 3D-Fenster gelten Leertaste (Pause), Esc (Pause, noch einmal: zurück ins Menü) und C (Nullpunkt). Am Ende schließt es sich und Tiltworks zeigt das Ergebnis.
 
 | Schluchtflug | Abfahrt | Tunnelflug |
 |---|---|---|
@@ -103,7 +103,9 @@ Mit `E` oder dem Knopf unten links öffnet sich die Einstellungsseite. Dort lass
 | `N` / `L` | Musik / Töne an oder aus (wird gespeichert) |
 | `M` | zwischen Board und Maus/Pfeiltasten umschalten |
 | `U` | angebotenes Update installieren |
-| `F11` / `Esc` | Vollbild umschalten / zurück bzw. beenden |
+| `F11` | Vollbild umschalten |
+| `Esc` | im Spiel oder Training: Pause, noch einmal: Spiel verlassen; sonst zurück. Esc allein beendet Tiltworks nie |
+| `Strg`+`Esc` oder `Strg`+`Q` | Tiltworks beenden (bei `Strg`+`Esc` kann zusätzlich das Windows-Startmenü aufgehen) |
 
 ## Wenn das Board nicht verbindet
 - Board ein- und ausschalten oder kurz daraufstellen, damit es aufwacht; Handy-Bluetooth aus.

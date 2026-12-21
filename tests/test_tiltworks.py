@@ -312,6 +312,8 @@ def test_oberflaeche_training(monkeypatch):
     app.taste(pygame.K_RETURN)                           # noch eine Runde
     assert app.zustand == "spiel" and app.spiel.runde == 1
     app.taste(pygame.K_ESCAPE)
+    assert app.zustand == "spiel" and app.pausiert       # erst Pause
+    app.taste(pygame.K_ESCAPE)
     assert app.zustand == "training_wahl"
     pygame.quit()
 
@@ -487,3 +489,28 @@ def test_alte_kippwerk_daten_uebernehmen(tmp_path):
     assert (neu / "tiltworks.json").read_text(encoding="utf-8") == "{}"
     # ohne alten Ordner passiert nichts
     assert not config.alte_daten_uebernehmen(str(tmp_path / "fehlt"), str(tmp_path / "leer"))
+
+
+def test_esc_beendet_nie_direkt(monkeypatch):
+    import os
+    os.environ["SDL_VIDEODRIVER"] = "dummy"
+    os.environ["SDL_AUDIODRIVER"] = "dummy"
+    import pygame
+    from tiltworks import config, oberflaeche
+    monkeypatch.setattr(config, "speichern", lambda *a, **k: None)
+    app = oberflaeche.App({"vollbild": False, "aufbereitung": {}}, None)
+    app.fenster = pygame.display.set_mode((640, 360))
+    app.wahl = 1
+    app.starten()
+    assert app.taste(pygame.K_ESCAPE) and app.zustand == "spiel" and app.pausiert      # erst Pause
+    app.zeichnen()
+    assert app.taste(pygame.K_ESCAPE) and app.zustand == "menue" and not app.pausiert  # dann Menü
+    for _ in range(5):
+        assert app.taste(pygame.K_ESCAPE) and app.zustand == "menue"                   # zu oft Esc: bleibt offen
+    assert "Strg+Esc" in app.hinweis[0]
+    app.zeichnen()
+    assert app.taste(pygame.K_q)                                                       # ohne Strg passiert nichts
+    assert app.taste(pygame.K_q, pygame.KMOD_LCTRL | pygame.KMOD_RALT)                 # AltGr+Q (@) beendet nicht
+    assert app.taste(pygame.K_ESCAPE, pygame.KMOD_LCTRL) is False
+    assert app.taste(pygame.K_q, pygame.KMOD_RCTRL) is False
+    pygame.quit()
