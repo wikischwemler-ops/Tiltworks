@@ -157,7 +157,7 @@ class App:
         return pygame.display.get_surface()
 
     def schrift(self, anteil: float, fett: bool = False) -> pygame.font.Font:
-        groesse = max(12, int(self.fenster.get_height() * anteil))
+        groesse = max(9, int(self.fenster.get_height() * anteil))
         schluessel = (groesse, fett)
         if schluessel not in self._fonts:
             self._fonts[schluessel] = pygame.font.SysFont("segoeuisemibold" if fett else "segoeui", groesse)
