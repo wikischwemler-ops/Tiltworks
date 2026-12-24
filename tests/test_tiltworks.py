@@ -514,3 +514,28 @@ def test_esc_beendet_nie_direkt(monkeypatch):
     assert app.taste(pygame.K_ESCAPE, pygame.KMOD_LCTRL) is False
     assert app.taste(pygame.K_q, pygame.KMOD_RCTRL) is False
     pygame.quit()
+
+
+# Freie Fläche üblicher Bildschirme (Punkte geteilt durch die Windows-Skalierung)
+SCHIRME = [(1280, 672), (1280, 752), (1366, 720), (1097, 569), (1706, 1018), (1280, 976), (1920, 1032), (2560, 1392),
+           (1024, 552), (1080, 1872)]
+
+
+def test_fenster_liegt_auf_jedem_schirm_ganz_sichtbar():
+    from tiltworks import fensterlage
+    for groesse in SCHIRME:
+        for ecke in ((0, 0), (-2560, -200)):         # der zweite Bildschirm liegt links oberhalb
+            frei = (*ecke, *groesse)
+            x, y, b, h = fensterlage.start(frei)
+            assert x > frei[0] and y > frei[1] and x + b < frei[0] + frei[2] and y + h < frei[1] + frei[3], groesse
+            assert abs((b - 16) / (h - 39) - 16 / 9) < 0.01
+    laptop, gross = fensterlage.start((0, 0, 1280, 672)), fensterlage.start((0, 0, 2560, 1392))
+    assert laptop[2] < 1280 < gross[2]
+
+
+def test_fenster_kommt_nach_bildschirmwechsel_zurueck():
+    from tiltworks import fensterlage
+    frei = (0, 0, 1280, 672)
+    assert fensterlage.hinein((2100, -300, 2400, 1300), frei) == frei
+    assert fensterlage.hinein((1100, 500, 800, 600), frei) == (480, 72, 800, 600)
+    assert fensterlage.hinein((100, 50, 800, 600), frei) == (100, 50, 800, 600)
