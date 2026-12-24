@@ -19,6 +19,7 @@ import pygame
 from . import config, fenster3d, logik
 from . import profile as prof
 from .config import WURZEL
+from .fensterlage import ENTWURF, Fensterlage
 from .sensor import Neigung
 from .ton import Ton
 
@@ -81,6 +82,7 @@ class App:
                 pygame.display.set_icon(pygame.image.load(symbol))
                 break
         self.vollbild = bool(cfg.get("vollbild", True))
+        self.lage = Fensterlage()
         self.fenster = self._fenster()
         self.uhr = pygame.time.Clock()
         self.cfg = cfg
@@ -149,7 +151,10 @@ class App:
     def _fenster(self):
         if self.vollbild:
             return pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
-        return pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
+        pygame.display.set_mode(ENTWURF, pygame.RESIZABLE)
+        self.lage.oeffnen()
+        pygame.event.pump()          # pygame übernimmt dabei die neue Größe
+        return pygame.display.get_surface()
 
     def schrift(self, anteil: float, fett: bool = False) -> pygame.font.Font:
         groesse = max(12, int(self.fenster.get_height() * anteil))
@@ -529,6 +534,8 @@ class App:
         fokus_bis = 0.0
         while aktiv:
             dt = min(0.05, self.uhr.tick(60) / 1000)
+            if not self.vollbild:
+                self.lage.pruefen(time.monotonic())
             for e in pygame.event.get():
                 if e.type == pygame.QUIT:
                     aktiv = False
