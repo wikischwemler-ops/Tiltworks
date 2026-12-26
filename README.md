@@ -103,7 +103,7 @@ Mit `E` oder dem Knopf unten links öffnet sich die Einstellungsseite. Dort lass
 | `N` / `L` | Musik / Töne an oder aus (wird gespeichert) |
 | `M` | zwischen Board und Maus/Pfeiltasten umschalten |
 | `U` | angebotenes Update installieren |
-| `F11` | Vollbild umschalten |
+| `F11` | Vollbild umschalten; das Fenster liegt danach immer ganz auf dem Bildschirm (13 bis 27 Zoll) |
 | `Esc` | im Spiel oder Training: Pause, noch einmal: Spiel verlassen; sonst zurück. Esc allein beendet Tiltworks nie |
 | `Strg`+`Esc` oder `Strg`+`Q` | Tiltworks beenden (bei `Strg`+`Esc` kann zusätzlich das Windows-Startmenü aufgehen) |
 
@@ -135,6 +135,7 @@ Sensoren mit einem UART-Dienst (`6e400001-…`) lassen sich einrichten: `--suche
 | `tiltworks/sensor.py` | Bluetooth LE: Board suchen und verbinden, Decoder, Hintergrund-Thread mit Wiederverbinden und Protokoll |
 | `tiltworks/logik.py` | Nullpunkt, Glättung, Statistik, die Spiele und ihre Stufen (ohne Grafik, getestet) |
 | `tiltworks/oberflaeche.py` | Oberfläche mit pygame: Menü, Spiele, Ergebnis, Animationen |
+| `tiltworks/fensterlage.py` | Größe und Lage des Fensters ohne Vollbild, auch nach einem Bildschirmwechsel (getestet) |
 | `tiltworks/ton.py`, `tiltworks/klaenge/` | Musik in Schichten und Töne (pygame.mixer), läuft auch ohne Audiogerät still weiter |
 | `tiltworks/fenster3d.py`, `tiltworks/web3d/` | 3D-Spiele: Webserver nur auf 127.0.0.1, Browserfenster im App-Modus, Seite mit three.js |
 | `tiltworks/profile.py` | Spielerprofile (Name, Symbol, Farbe) und Bestwerte je Spieler, gespeichert in `daten/spieler.json` |
