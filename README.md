@@ -1,24 +1,24 @@
 # Tiltworks
 
-Balance-Training am Windows-PC mit dem GoBalance-Board: zwölf Spiele in drei Stufen, fünf davon in 3D, dazu geführtes Training und eigene Profile für mehrere Spieler. Das Board verbindet sich von selbst über Bluetooth. Ohne Board lässt sich alles mit der Maus ausprobieren.
+Balance training on a Windows PC with the GoBalance board: twelve games in three levels, five of them in 3D, plus guided training and separate profiles for several players. The board connects over Bluetooth by itself. Without a board, everything can be tried with the mouse.
 
-![Tiltworks: Menü mit allen Spielen](docs/images/menue.png)
+![Tiltworks: menu with all games](docs/images/menue.png)
 
-![Tiltworks: Schluchtflug in 3D](docs/images/schluchtflug.png)
+![Tiltworks: canyon flight in 3D](docs/images/schluchtflug.png)
 
-![Tiltworks: geführte Übung](docs/images/training_uebung.png)
+![Tiltworks: guided exercise](docs/images/training_uebung.png)
 
-## Kurz gesagt
+## Key points
 
-- Kugelspiele, Slalom, Labyrinth und 3D-Flüge, jeweils leicht, mittel oder schwer
-- Training in vier Haltungen mit je sechs Übungen und Auswertung
-- Bestwerte und Runden je Spieler
-- Vollbild am Monitor oder per HDMI am Fernseher
+- Ball games, slalom, maze and 3D flights, each easy, medium or hard
+- Training in four stances with six exercises each and an evaluation
+- Best scores and rounds per player
+- Full screen on the monitor or over HDMI on the TV
 
-## Installation
+## Install
 
-1. `Tiltworks-Setup-<Version>.exe` aus den [Releases](https://github.com/wikischwemler-ops/Tiltworks/releases) laden und starten, ohne Administratorrechte.
-2. Bluetooth am Handy ausschalten, Board einschalten. Es hält nur eine Verbindung gleichzeitig.
-3. Tiltworks starten und auf „Board verbunden“ warten.
+1. Download `Tiltworks-Setup-<version>.exe` from the [releases](https://github.com/wikischwemler-ops/Tiltworks/releases) and run it, no administrator rights needed.
+2. Switch off Bluetooth on the phone, switch on the board. It holds only one connection at a time.
+3. Start Tiltworks and wait for "Board verbunden" (board connected).
 
-Alle Spiele, Bedienung, Hilfe bei Verbindungsproblemen und Entwicklung: [Handbuch](docs/handbuch.md). Lizenz: [MIT](LICENSE).
+All games, controls, help with connection problems and development: [manual (German)](docs/handbuch.md). License: [MIT](LICENSE).
