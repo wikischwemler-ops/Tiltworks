@@ -21,4 +21,4 @@ Balance training on a Windows PC with the GoBalance board: twelve games in three
 2. Switch off Bluetooth on the phone, switch on the board. It holds only one connection at a time.
 3. Start Tiltworks and wait for "Board verbunden" (board connected).
 
-All games, controls, help with connection problems and development: [manual (German)](docs/handbuch.md). License: [MIT](LICENSE).
+All games, controls, help with connection problems and development: [manual](docs/manual.md). License: [MIT](LICENSE).
